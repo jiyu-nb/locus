@@ -72,6 +72,23 @@ def _check_cancel(cancel_event: threading.Event | None) -> None:
         raise LLMCancelled("已停止生成")
 
 
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+def _apply_local_perf_options(payload: dict[str, Any], *, enable_thinking: bool | None) -> None:
+    if _env_bool("BONSAI_CACHE_PROMPT", default=True):
+        payload.setdefault("cache_prompt", True)
+    eff_think = enable_thinking
+    if eff_think is None and _env_bool("BONSAI_DISABLE_THINKING", default=False):
+        eff_think = False
+    if eff_think is not None:
+        payload["chat_template_kwargs"] = {"enable_thinking": bool(eff_think)}
+
+
 def chat(
     messages: list[dict[str, Any]],
     *,
@@ -80,6 +97,7 @@ def chat(
     json_object: bool = False,
     timeout: float = 180.0,
     cancel_event: threading.Event | None = None,
+    enable_thinking: bool | None = None,
 ) -> str:
     _check_cancel(cancel_event)
     payload: dict[str, Any] = {
@@ -92,6 +110,7 @@ def chat(
     if json_object:
         # llama.cpp 支持 response_format；不支持的构建会忽略它，调用方仍需容错解析。
         payload["response_format"] = {"type": "json_object"}
+    _apply_local_perf_options(payload, enable_thinking=enable_thinking)
     request = _request("/chat/completions", payload, timeout=timeout)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -117,6 +136,7 @@ def stream_chat(
     max_tokens: int = 2000,
     timeout: float = 300.0,
     cancel_event: threading.Event | None = None,
+    enable_thinking: bool | None = None,
 ) -> Iterator[str]:
     _check_cancel(cancel_event)
     payload = {
@@ -126,6 +146,7 @@ def stream_chat(
         "max_tokens": max_tokens,
         "stream": True,
     }
+    _apply_local_perf_options(payload, enable_thinking=enable_thinking)
     request = _request("/chat/completions", payload, timeout=timeout)
     try:
         response = urllib.request.urlopen(request, timeout=timeout)

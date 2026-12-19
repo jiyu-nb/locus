@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import fcntl
 import json
 import mimetypes
 import os
@@ -10,6 +9,11 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 from .api import ApiMixin
 from .store import now_iso
@@ -107,11 +111,22 @@ class Handler(ApiMixin, BaseHTTPRequestHandler):
 
 def acquire_lock(home: Path):
     home.mkdir(parents=True, exist_ok=True)
-    handle = (home / ".lock").open("w")
+    handle = (home / ".lock").open("a+")
     try:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            handle.seek(0)
+            if handle.tell() == 0 and (home / ".lock").stat().st_size == 0:
+                handle.write(" ")
+                handle.flush()
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
+        handle.close()
         raise SystemExit(f"这个数据目录已被另一个服务占用：{home}")
+    handle.seek(0)
+    handle.truncate()
     handle.write(str(os.getpid()))
     handle.flush()
     return handle

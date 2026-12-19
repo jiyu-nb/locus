@@ -112,7 +112,10 @@ class GenerationJob:
         if self.proc is None or self.proc.poll() is not None:
             return
         try:
-            os.killpg(os.getpgid(self.proc.pid), signal.SIGTERM)
+            if os.name == "nt":
+                self.proc.terminate()
+            else:
+                os.killpg(os.getpgid(self.proc.pid), signal.SIGTERM)
         except OSError:
             pass
 
@@ -175,7 +178,10 @@ class GenerationJob:
                 self.proc.wait(timeout=8)
             except subprocess.TimeoutExpired:
                 try:
-                    os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
+                    if os.name == "nt":
+                        self.proc.kill()
+                    else:
+                        os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
                 except OSError:
                     pass
             return {"exit_code": None, "cancelled": True, "deliverable": False,
