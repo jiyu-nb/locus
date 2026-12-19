@@ -58,6 +58,15 @@
 
 ---
 
+
+## 开源 LoRA 权重下载
+
+- **Hugging Face**：[zgcbkbx/locus-minicpm5-2b-lora](https://huggingface.co/zgcbkbx/locus-minicpm5-2b-lora)
+- **魔搭 ModelScope**：[jiyunb/locus-minicpm5-2b-lora](https://modelscope.cn/models/jiyunb/locus-minicpm5-2b-lora)
+
+> 基座模型：[`openbmb/MiniCPM5-2B`](https://huggingface.co/openbmb/MiniCPM5-2B)（Apache-2.0），LoRA 权重约 96 MB（`r=16, alpha=32`）。
+
+---
 ## 快速开始
 
 ### 1. 安装依赖

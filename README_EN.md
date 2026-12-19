@@ -11,6 +11,13 @@ English | [简体中文](README.md)
 - **Environment-in-the-Loop GRPO**: `LocusEnv` wraps production planners, writers, and gates as a single-step RLVR environment with an `all_gates_ok`-gated PPTX diversity bonus.
 - **LoRA Results (40 Holdout + 14 Router + 6 QA)**: Improved `openbmb/MiniCPM5-2B` from **37.5% (15/40)** to **82.5% (33/40)** (`avg_reward=0.953`, `chart=12/12`, `xlsx=4/4`, `docx=10/12`, `pptx=7/12`, `router=14/14`, `general_qa=6/6`).
 
+
+## Pretrained LoRA Weights
+
+- **Hugging Face**: [zgcbkbx/locus-minicpm5-2b-lora](https://huggingface.co/zgcbkbx/locus-minicpm5-2b-lora)
+- **ModelScope**: [jiyunb/locus-minicpm5-2b-lora](https://modelscope.cn/models/jiyunb/locus-minicpm5-2b-lora)
+
+Base model: [`openbmb/MiniCPM5-2B`](https://huggingface.co/openbmb/MiniCPM5-2B) (Apache-2.0). Adapter size: ~96 MB (`r=16, alpha=32`).
 ## Quickstart
 
 ```bash
