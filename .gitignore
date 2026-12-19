@@ -1,0 +1,35 @@
+# Python / packaging
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Models, datasets & training outputs
+data/
+models/
+outputs/
+checkpoints/
+/artifacts/
+artifacts_preview/
+reports/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/.vite/
+frontend/tsconfig.tsbuildinfo

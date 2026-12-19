@@ -1,0 +1,16 @@
+Locus (locus-office)
+Copyright 2026 Locus Contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+
+Third-Party Components & Acknowledgments:
+- Base Model Compatibility: openbmb/MiniCPM5-2B (Apache-2.0)
+- LibreOffice Impress Presentation Masters (assets/pptx_templates/lo_*.pptx):
+  Copyright (c) The Document Foundation and LibreOffice contributors.
+  Licensed under the Mozilla Public License 2.0 (MPL-2.0).
+- Code-driven PPTX theme palettes, 12-column grid & OOXML linter design:
+  Inspired by/adapted from HycJack/pptx-deck-kit (MIT),
+  zarazhangrui/beautiful-html-templates (MIT), and hugohe3/ppt-master (MIT).
+
+See THIRD_PARTY_LICENSES.md and assets/pptx_templates/THIRD_PARTY_LICENSES.md
+for complete provenance and license details.

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locus-office"
+version = "0.5.0"
+description = "Locus — Local AI office document agent with 22-template PPTX engine, hard quality gates, and GRPO post-training on MiniCPM5-2B"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "python-docx>=1.2",
+  "python-pptx>=1.0",
+  "openpyxl>=3.1",
+  "pydantic>=2",
+  "lxml>=5",
+  "filelock>=4.1.0",
+  "Pillow>=10",
+]
+
+[project.optional-dependencies]
+posttrain = [
+  "torch>=2.3",
+  "transformers>=4.46",
+  "peft>=0.13",
+  "accelerate>=0.34",
+]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+locus = "bonsai_office.agent.main:main"
+locus-cli = "bonsai_office.cli:main"
+bonsai-office = "bonsai_office.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bonsai_office*"]
+
+[tool.setuptools.package-data]
+"bonsai_office.webui" = ["static/*", "samples/*/*", "samples/*/materials/*"]
+"bonsai_office.agent" = ["static/*", "static/assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

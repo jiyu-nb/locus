@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bonsai-office.local/contracts/checklist.schema.json",
+  "title": "清单契约（Checklist）",
+  "description": "请求被确定性拆解后的执行清单。清单条目是进度的唯一依据：未绑定产物不得置为 done（fail-closed）。",
+  "type": "object",
+  "required": ["version", "request_sha256", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "1.0.0" },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "request.txt 的校验和，用于确认清单与请求对应"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ChecklistItem" }
+    }
+  },
+  "$defs": {
+    "ChecklistItem": {
+      "type": "object",
+      "required": ["id", "artifact_type", "constraints", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "artifact_type": { "enum": ["docx", "pptx", "xlsx", "chart"] },
+        "intent": {
+          "type": "string",
+          "description": "该条目的自然语言意图，用于回溯拆解是否正确"
+        },
+        "constraints": { "$ref": "#/$defs/Constraints" },
+        "status": {
+          "enum": ["pending", "in_progress", "done", "rejected"],
+          "description": "done 要求 artifact_path 非空且质控通过"
+        },
+        "artifact_path": {
+          "type": ["string", "null"],
+          "description": "绑定到本条的产物路径。为 null 时 status 不得为 done。"
+        },
+        "rejection_reason": { "type": ["string", "null"] }
+      }
+    },
+    "Constraints": {
+      "type": "object",
+      "description": "从自然语言请求解析出的确定性判据（FR-011）。所有字段可选，缺省表示请求未提出该约束。",
+      "additionalProperties": false,
+      "properties": {
+        "page_count": { "$ref": "#/$defs/CountConstraint" },
+        "word_count": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": ["integer", "null"] },
+            "max": { "type": ["integer", "null"] }
+          }
+        },
+        "required_sections": {
+          "type": "array",
+          "description": "请求点名要求的章节（如「要有背景、措施、要求」）",
+          "items": { "type": "string" }
+        },
+        "must_include_numbers": {
+          "type": "array",
+          "description": "请求点名要求出现的数字或指标",
+          "items": { "type": "string" }
+        },
+        "language": { "enum": ["zh", "en"] }
+      }
+    },
+    "CountConstraint": {
+      "type": "object",
+      "description": "页数语义。必须明确属于哪一种，禁止模糊处理（FR-011）。",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": ["exact", "at_least", "at_most", "approximately"],
+          "description": "精确 / 下限 / 上限 / 近似"
+        },
+        "value": { "type": "integer", "minimum": 1 },
+        "tolerance": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "仅 mode=approximately 时使用"
+        },
+        "source_span": {
+          "type": "string",
+          "description": "请求原文中对应的片段，供人工核对解析是否正确"
+        }
+      }
+    }
+  }
+}

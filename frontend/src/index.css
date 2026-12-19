@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --bg-side: #f7f7f9;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f1f2f5;
+  --bg-hover: rgba(15, 23, 42, 0.042);
+  --bg-active: rgba(15, 23, 42, 0.064);
+  --glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.075);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --ink: #0d0d11;
+  --ink-soft: #595c68;
+  --ink-muted: #9195a3;
+  --accent: #111216;
+  --accent-hover: #282a32;
+  --accent-ink: #ffffff;
+
+  /* Signature Cobalt-Indigo accent */
+  --brand: #3b5bdb;
+  --brand-soft: rgba(59, 91, 219, 0.085);
+  --brand-border: rgba(59, 91, 219, 0.30);
+  --brand-glow: rgba(59, 91, 219, 0.14);
+
+  /* Semantic dots */
+  --dot-ok: #16a34a;
+  --dot-warn: #d97706;
+  --dot-bad: #dc2626;
+
+  /* Jewel-toned document micro-accents */
+  --doc-pptx-ink: #c2410c;
+  --doc-pptx-bg: rgba(194, 65, 12, 0.085);
+  --doc-docx-ink: #2563eb;
+  --doc-docx-bg: rgba(37, 99, 235, 0.085);
+  --doc-xlsx-ink: #047857;
+  --doc-xlsx-bg: rgba(4, 120, 87, 0.085);
+  --doc-svg-ink: #6d28d9;
+  --doc-svg-bg: rgba(109, 40, 217, 0.085);
+
+  --dot-grid: rgba(15, 23, 42, 0.065);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.035);
+  --shadow-composer: 0 2px 6px rgba(15, 23, 42, 0.03), 0 12px 32px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 14px 44px rgba(15, 23, 42, 0.14), 0 2px 10px rgba(15, 23, 42, 0.05);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b0b0e;
+  --bg-side: #111116;
+  --bg-elev: #16171d;
+  --bg-subtle: #1d1f27;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.088);
+  --glass: rgba(11, 11, 14, 0.80);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f4f4f7;
+  --ink-soft: #9c9fa9;
+  --ink-muted: #606370;
+  --accent: #f4f4f7;
+  --accent-hover: #dedee4;
+  --accent-ink: #0b0b0e;
+
+  --brand: #748ffc;
+  --brand-soft: rgba(116, 143, 252, 0.13);
+  --brand-border: rgba(116, 143, 252, 0.36);
+  --brand-glow: rgba(116, 143, 252, 0.22);
+
+  --dot-ok: #22c55e;
+  --dot-warn: #f59e0b;
+  --dot-bad: #ef4444;
+
+  --doc-pptx-ink: #fb923c;
+  --doc-pptx-bg: rgba(251, 146, 60, 0.12);
+  --doc-docx-ink: #60a5fa;
+  --doc-docx-bg: rgba(96, 165, 250, 0.12);
+  --doc-xlsx-ink: #34d399;
+  --doc-xlsx-bg: rgba(52, 211, 153, 0.12);
+  --doc-svg-ink: #a78bfa;
+  --doc-svg-bg: rgba(167, 139, 250, 0.12);
+
+  --dot-grid: rgba(255, 255, 255, 0.055);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --shadow-composer: 0 10px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-modal: 0 22px 58px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio atmospheric dot-grid + radial cobalt halo */
+.locus-grid-bg {
+  background-image:
+    radial-gradient(640px circle at 50% 34%, var(--brand-soft), transparent 68%),
+    radial-gradient(circle, var(--dot-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, center center;
+}
+
+/* Micro-animations */
+@keyframes locusFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes locusMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes locusPanelIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes locusModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes locusShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes locusPulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0);
+  }
+}
+
+.locus-fade-up {
+  animation: locusFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.locus-fade-up-d1 {
+  animation: locusFadeUp 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.locus-fade-up-d2 {
+  animation: locusFadeUp 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
+}
+.locus-msg-in {
+  animation: locusMsgIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.locus-panel-in {
+  animation: locusPanelIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.locus-modal-pop {
+  animation: locusModalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.locus-pulse-dot {
+  animation: locusPulseDot 2.6s ease-in-out infinite;
+}
+.locus-shimmer-text {
+  background: linear-gradient(90deg, var(--ink-muted) 0%, var(--ink) 50%, var(--ink-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: locusShimmer 2s linear infinite;
+}
+.locus-shimmer-bar {
+  background: linear-gradient(90deg, var(--brand) 0%, #6c8cff 50%, var(--brand) 100%);
+  background-size: 200% 100%;
+  animation: locusShimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locus-fade-up,
+  .locus-fade-up-d1,
+  .locus-fade-up-d2,
+  .locus-msg-in,
+  .locus-panel-in,
+  .locus-modal-pop,
+  .locus-pulse-dot,
+  .locus-shimmer-text,
+  .locus-shimmer-bar {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 130, 140, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 130, 140, 0.42);
+}
+
+/* Editorial unboxed prose */
+.bonsai-prose {
+  font-size: 15px;
+  line-height: 1.76;
+  color: var(--ink);
+  word-break: break-word;
+  letter-spacing: -0.005em;
+}
+.bonsai-prose > *:first-child {
+  margin-top: 0;
+}
+.bonsai-prose > *:last-child {
+  margin-bottom: 0;
+}
+.bonsai-prose p {
+  margin: 0.7em 0;
+}
+.bonsai-prose h1,
+.bonsai-prose h2,
+.bonsai-prose h3,
+.bonsai-prose h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin: 1.2em 0 0.45em;
+  color: var(--ink);
+}
+.bonsai-prose h1 { font-size: 1.22rem; }
+.bonsai-prose h2 { font-size: 1.1rem; }
+.bonsai-prose h3 { font-size: 1rem; }
+.bonsai-prose ul,
+.bonsai-prose ol {
+  margin: 0.55em 0;
+  padding-left: 1.35em;
+}
+.bonsai-prose ul { list-style: disc; }
+.bonsai-prose ol { list-style: decimal; }
+.bonsai-prose li {
+  margin: 0.3em 0;
+}
+.bonsai-prose blockquote {
+  margin: 0.85em 0;
+  padding: 0.2em 0 0.2em 0.95em;
+  border-left: 2px solid var(--brand-border);
+  color: var(--ink-soft);
+}
+.bonsai-prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 0.14em 0.38em;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+}
+.bonsai-prose pre {
+  margin: 0.85em 0;
+  padding: 0;
+  background: transparent;
+}
+.bonsai-prose pre code {
+  padding: 0;
+  background: transparent;
+}
+.bonsai-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 13.5px;
+}
+.bonsai-prose th,
+.bonsai-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+}
+.bonsai-prose th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  border-bottom-color: var(--border-strong);
+}
+.bonsai-prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-border);
+  text-underline-offset: 3px;
+}

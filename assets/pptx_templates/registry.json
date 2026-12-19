@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "cobalt",
+      "name": "钴蓝现代商务",
+      "category": "business",
+      "source": "Locus Core (MIT)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "split_left",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F5F7FC",
+        "card": "FFFFFF",
+        "card_alt": "EEF2FF",
+        "border": "DCE3F0",
+        "accent": "2F4ED8",
+        "accent_soft": "EBF0FF",
+        "accent_alt": "1E40AF",
+        "cover_bg": "0F172A",
+        "cover_title": "FFFFFF",
+        "cover_sub": "CBD5E1",
+        "title": "0F172A",
+        "body": "334155",
+        "muted": "475569",
+        "table_hdr": "1E3A8A",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F8FAFC",
+        "header_text": "0F172A"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "slate",
+      "name": "岩蓝政务汇报",
+      "category": "government",
+      "source": "Locus Core (MIT)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "top_band",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F7F9FB",
+        "card": "FFFFFF",
+        "card_alt": "EDF2F7",
+        "border": "CBD5E1",
+        "accent": "1E3A5F",
+        "accent_soft": "E6EEF6",
+        "accent_alt": "2B6CB0",
+        "cover_bg": "10243E",
+        "cover_title": "FFFFFF",
+        "cover_sub": "CBD5E1",
+        "title": "0F172A",
+        "body": "334155",
+        "muted": "475569",
+        "table_hdr": "1E3A5F",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F1F5F9",
+        "header_text": "0F172A"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "editorial",
+      "name": "纸墨杂志编辑",
+      "category": "editorial",
+      "source": "Locus Core (MIT)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "editorial_magazine",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FAF8F5",
+        "card": "FFFFFF",
+        "card_alt": "F2EFE9",
+        "border": "DDD5C7",
+        "accent": "1B5E4B",
+        "accent_soft": "E6F2EE",
+        "accent_alt": "9A450A",
+        "cover_bg": "16362C",
+        "cover_title": "FAF8F5",
+        "cover_sub": "D6E5DF",
+        "title": "1C1917",
+        "body": "3F3B37",
+        "muted": "57534E",
+        "table_hdr": "1B5E4B",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F5F2EC",
+        "header_text": "1C1917"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "obsidian",
+      "name": "曜石暗黑科技",
+      "category": "tech",
+      "source": "Locus Core (MIT)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "dark_grid",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "0F172A",
+        "card": "1E293B",
+        "card_alt": "253248",
+        "border": "334155",
+        "accent": "818CF8",
+        "accent_soft": "273154",
+        "accent_alt": "38BDF8",
+        "cover_bg": "090E1A",
+        "cover_title": "F8FAFC",
+        "cover_sub": "CBD5E1",
+        "title": "F8FAFC",
+        "body": "E2E8F0",
+        "muted": "94A3B8",
+        "table_hdr": "312E81",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "172235",
+        "header_text": "F8FAFC"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "editorial-forest",
+      "name": "森林纸墨（pptx-deck-kit）",
+      "category": "editorial",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "editorial_magazine",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "EFE7D4",
+        "card": "FAF6EC",
+        "card_alt": "E7DEC8",
+        "border": "D0C7B2",
+        "accent": "2E4A2A",
+        "accent_soft": "DDE6DA",
+        "accent_alt": "8C3B4A",
+        "cover_bg": "2E4A2A",
+        "cover_title": "FAF6EC",
+        "cover_sub": "DDE6DA",
+        "title": "1A1A17",
+        "body": "2E2D28",
+        "muted": "57554C",
+        "table_hdr": "2E4A2A",
+        "table_hdr_text": "FAF6EC",
+        "zebra": "F3ECD9",
+        "header_text": "1A1A17"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "cobalt-grid",
+      "name": "现代网格蓝（pptx-deck-kit）",
+      "category": "design",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "geometric_slash",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F0EBDE",
+        "card": "FCFBF7",
+        "card_alt": "E5E2F5",
+        "border": "C9C2B2",
+        "accent": "1F2BE0",
+        "accent_soft": "E2E4FA",
+        "accent_alt": "1A1A17",
+        "cover_bg": "1F2BE0",
+        "cover_title": "FFFFFF",
+        "cover_sub": "DBE0FF",
+        "title": "14197A",
+        "body": "232320",
+        "muted": "525048",
+        "table_hdr": "1F2BE0",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F4F0E5",
+        "header_text": "14197A"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "signal",
+      "name": "机构金章深蓝（pptx-deck-kit）",
+      "category": "finance",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "split_left",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "1C2644",
+        "card": "232F55",
+        "card_alt": "2B3A67",
+        "border": "3A4568",
+        "accent": "D6B87C",
+        "accent_soft": "2F3A5E",
+        "accent_alt": "93C5FD",
+        "cover_bg": "131B33",
+        "cover_title": "F2EDE2",
+        "cover_sub": "C8C2B4",
+        "title": "F2EDE2",
+        "body": "E2DCD0",
+        "muted": "B0B7C9",
+        "table_hdr": "2F3F70",
+        "table_hdr_text": "F2EDE2",
+        "zebra": "1F2B4C",
+        "header_text": "F2EDE2"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "bold-poster",
+      "name": "朱红海报风（pptx-deck-kit）",
+      "category": "marketing",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "minimal_type",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F5F2EF",
+        "card": "FFFFFF",
+        "card_alt": "FDECEC",
+        "border": "D8D4D0",
+        "accent": "C2000D",
+        "accent_soft": "FBE4E6",
+        "accent_alt": "1C1410",
+        "cover_bg": "F5F2EF",
+        "cover_title": "1C1410",
+        "cover_sub": "4A423E",
+        "title": "1C1410",
+        "body": "2E2622",
+        "muted": "5C5450",
+        "table_hdr": "1C1410",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F8F5F2",
+        "header_text": "1C1410"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "monochrome",
+      "name": "极简档案纸墨（pptx-deck-kit）",
+      "category": "academic",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "minimal_type",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F9F8EE",
+        "card": "FFFFFF",
+        "card_alt": "F0EFE2",
+        "border": "C8C7B6",
+        "accent": "2F2F28",
+        "accent_soft": "E8E7D8",
+        "accent_alt": "5C5C4E",
+        "cover_bg": "F9F8EE",
+        "cover_title": "1A1A16",
+        "cover_sub": "4A4A42",
+        "title": "1A1A16",
+        "body": "2C2C26",
+        "muted": "57574E",
+        "table_hdr": "2F2F28",
+        "table_hdr_text": "F9F8EE",
+        "zebra": "F4F3E8",
+        "header_text": "1A1A16"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "mat",
+      "name": "松绿陶土中世纪（pptx-deck-kit）",
+      "category": "strategy",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "geometric_slash",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "232E26",
+        "card": "2D3B31",
+        "card_alt": "344439",
+        "border": "435748",
+        "accent": "E08A48",
+        "accent_soft": "3C493E",
+        "accent_alt": "D9C9A3",
+        "cover_bg": "19221C",
+        "cover_title": "F4EFE1",
+        "cover_sub": "D2CBB8",
+        "title": "F4EFE1",
+        "body": "E6DFCE",
+        "muted": "B8C2B8",
+        "table_hdr": "3A4D3E",
+        "table_hdr_text": "F4EFE1",
+        "zebra": "28352C",
+        "header_text": "F4EFE1"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "studio",
+      "name": "黑黄工业设计（pptx-deck-kit）",
+      "category": "tech",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "dark_grid",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "1C1C1C",
+        "card": "262626",
+        "card_alt": "2E2E2B",
+        "border": "40403E",
+        "accent": "F5D200",
+        "accent_soft": "38341E",
+        "accent_alt": "38BDF8",
+        "cover_bg": "141414",
+        "cover_title": "F5D200",
+        "cover_sub": "E5E5E0",
+        "title": "F5F5F0",
+        "body": "E5E5E0",
+        "muted": "A3A39E",
+        "table_hdr": "333330",
+        "table_hdr_text": "F5D200",
+        "zebra": "222220",
+        "header_text": "F5F5F0"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "emerald-editorial",
+      "name": "翡翠靛蓝编辑（pptx-deck-kit）",
+      "category": "editorial",
+      "source": "HycJack/pptx-deck-kit (adapted from beautiful-html-templates)",
+      "license": "MIT",
+      "pptx_file": null,
+      "cover_style": "top_band",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.58,
+        1.32,
+        12.17,
+        5.68
+      ],
+      "font_family": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "F1E9D6",
+        "card": "FBF8F0",
+        "card_alt": "E4F2EB",
+        "border": "CFC7B2",
+        "accent": "0F1A5C",
+        "accent_soft": "DDE3F4",
+        "accent_alt": "147A4B",
+        "cover_bg": "0F1A5C",
+        "cover_title": "FBF8F0",
+        "cover_sub": "C9F2DE",
+        "title": "0F1A5C",
+        "body": "242942",
+        "muted": "4C526B",
+        "table_hdr": "0F1A5C",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F5EFE0",
+        "header_text": "0F1A5C"
+      },
+      "header_bg": null,
+      "header_box": null
+    },
+    {
+      "id": "lo_midnightblue",
+      "name": "午夜蓝政务母版（LibreOffice）",
+      "category": "government",
+      "source": "LibreOffice Impress Templates (Midnightblue.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_midnightblue.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 1,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.62,
+        1.55,
+        12.09,
+        5.05
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F8FAFC",
+        "card_alt": "EBF3F9",
+        "border": "CBD5E1",
+        "accent": "1E3A5F",
+        "accent_soft": "E2EDF5",
+        "accent_alt": "0E7490",
+        "cover_bg": "1E3A5F",
+        "cover_title": "FFFFFF",
+        "cover_sub": "E6FFFA",
+        "title": "1E3A5F",
+        "body": "2C3E50",
+        "muted": "475569",
+        "table_hdr": "2C3E50",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F1F5F9",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.28,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_blue_curve",
+      "name": "现代蓝弧母版（LibreOffice）",
+      "category": "business",
+      "source": "LibreOffice Impress Templates (Blue_Curve.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_blue_curve.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.55,
+        12.09,
+        4.95
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F8FBFE",
+        "card_alt": "EAF4FC",
+        "border": "C8DFEE",
+        "accent": "0B6BA8",
+        "accent_soft": "E3F2FD",
+        "accent_alt": "155E75",
+        "cover_bg": "FFFFFF",
+        "cover_title": "0F3D5E",
+        "cover_sub": "335C7A",
+        "title": "0F3D5E",
+        "body": "243B53",
+        "muted": "486581",
+        "table_hdr": "0B6BA8",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F0F7FC",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": "0B4F7A",
+      "header_box": [
+        0.62,
+        0.28,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_blueprint_plans",
+      "name": "工程蓝图母版（LibreOffice）",
+      "category": "tech",
+      "source": "LibreOffice Impress Templates (Blueprint_Plans.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_blueprint_plans.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.65,
+        1.5,
+        12.03,
+        5.05
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FEFEFC",
+        "card": "FFFFFF",
+        "card_alt": "EAF4F6",
+        "border": "B8D4DA",
+        "accent": "1E667A",
+        "accent_soft": "E1F0F4",
+        "accent_alt": "0F4C5C",
+        "cover_bg": "164E63",
+        "cover_title": "FFFFFF",
+        "cover_sub": "E6F7FA",
+        "title": "164E63",
+        "body": "1E293B",
+        "muted": "475569",
+        "table_hdr": "1E667A",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F2F8F9",
+        "header_text": "103E4F"
+      },
+      "header_bg": null,
+      "header_box": [
+        2.05,
+        0.34,
+        10.65,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_focus",
+      "name": "活力橙焦点母版（LibreOffice）",
+      "category": "marketing",
+      "source": "LibreOffice Impress Templates (Focus.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_focus.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.55,
+        12.09,
+        4.95
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "FFFBF7",
+        "card_alt": "FFF1E6",
+        "border": "F0D0B8",
+        "accent": "C2410C",
+        "accent_soft": "FFEDD5",
+        "accent_alt": "9A3412",
+        "cover_bg": "9A3412",
+        "cover_title": "FFFFFF",
+        "cover_sub": "FFF7ED",
+        "title": "7C2D12",
+        "body": "292524",
+        "muted": "57534E",
+        "table_hdr": "C2410C",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "FFF7ED",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": "9A3412",
+      "header_box": [
+        0.62,
+        0.28,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_grey_elegant",
+      "name": "雅致灰商务母版（LibreOffice）",
+      "category": "government",
+      "source": "LibreOffice Impress Templates (Grey_Elegant.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_grey_elegant.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.48,
+        12.09,
+        5.15
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F8F9FA",
+        "card_alt": "EDF0F2",
+        "border": "CED4DA",
+        "accent": "343A40",
+        "accent_soft": "E9ECEF",
+        "accent_alt": "0F4C81",
+        "cover_bg": "E9ECEF",
+        "cover_title": "212529",
+        "cover_sub": "495057",
+        "title": "212529",
+        "body": "343A40",
+        "muted": "495057",
+        "table_hdr": "343A40",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F1F3F5",
+        "header_text": "1A1D20"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.34,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_growing_liberty",
+      "name": "青绿成长母版（LibreOffice）",
+      "category": "education",
+      "source": "LibreOffice Impress Templates (Growing_Liberty.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_growing_liberty.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.48,
+        12.09,
+        5.15
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F7FCFC",
+        "card_alt": "E6F5F4",
+        "border": "BCE0DD",
+        "accent": "0F766E",
+        "accent_soft": "CCFBF1",
+        "accent_alt": "155E75",
+        "cover_bg": "0F5C56",
+        "cover_title": "FFFFFF",
+        "cover_sub": "E6FFFA",
+        "title": "115E59",
+        "body": "1E293B",
+        "muted": "475569",
+        "table_hdr": "0F766E",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F0FDFA",
+        "header_text": "0F5C56"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.34,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_inspiration",
+      "name": "清新灵感绿母版（LibreOffice）",
+      "category": "education",
+      "source": "LibreOffice Impress Templates (Inspiration.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_inspiration.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.62,
+        1.5,
+        12.09,
+        4.95
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F9FCF6",
+        "card_alt": "EEF6E6",
+        "border": "CBE0B8",
+        "accent": "2F6F1E",
+        "accent_soft": "E4F2D8",
+        "accent_alt": "1B5E4B",
+        "cover_bg": "FFFFFF",
+        "cover_title": "1E4614",
+        "cover_sub": "3B5E31",
+        "title": "1E4614",
+        "body": "263223",
+        "muted": "4B5E46",
+        "table_hdr": "2F6F1E",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F4FAF0",
+        "header_text": "14360E"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.28,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_metropolis",
+      "name": "都市深蓝母版（LibreOffice）",
+      "category": "business",
+      "source": "LibreOffice Impress Templates (Metropolis.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_metropolis.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 0,
+      "safe_content_box": [
+        0.62,
+        1.48,
+        12.09,
+        5.15
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "1D3F72",
+        "card": "142D54",
+        "card_alt": "1B3A6B",
+        "border": "3B6299",
+        "accent": "7DD3FC",
+        "accent_soft": "1E4278",
+        "accent_alt": "FDE047",
+        "cover_bg": "1D3F72",
+        "cover_title": "FFFFFF",
+        "cover_sub": "DBEAFE",
+        "title": "FFFFFF",
+        "body": "EFF6FF",
+        "muted": "BFDBFE",
+        "table_hdr": "0F2547",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "17335E",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.34,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_portfolio",
+      "name": "极简黑画册母版（LibreOffice）",
+      "category": "design",
+      "source": "LibreOffice Impress Templates (Portfolio.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_portfolio.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.48,
+        12.09,
+        5.15
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "0A0A0A",
+        "card": "1A1A1A",
+        "card_alt": "242424",
+        "border": "3D3D3D",
+        "accent": "38BDF8",
+        "accent_soft": "1A2E3B",
+        "accent_alt": "F59E0B",
+        "cover_bg": "0A0A0A",
+        "cover_title": "FFFFFF",
+        "cover_sub": "D4D4D8",
+        "title": "FFFFFF",
+        "body": "E4E4E7",
+        "muted": "A1A1AA",
+        "table_hdr": "27272A",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "141416",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": null,
+      "header_box": [
+        0.62,
+        0.34,
+        12.09,
+        0.84
+      ]
+    },
+    {
+      "id": "lo_vivid",
+      "name": "现代蓝白锐利母版（LibreOffice）",
+      "category": "finance",
+      "source": "LibreOffice Impress Templates (Vivid.otp)",
+      "license": "MPL-2.0",
+      "pptx_file": "lo_vivid.pptx",
+      "cover_style": "template_master",
+      "cover_master_idx": 0,
+      "content_master_idx": 1,
+      "safe_content_box": [
+        0.62,
+        1.55,
+        12.09,
+        5.05
+      ],
+      "font_family": {
+        "latin": "Calibri",
+        "ea": "Microsoft YaHei"
+      },
+      "palette": {
+        "canvas": "FFFFFF",
+        "card": "F8FAFD",
+        "card_alt": "EBF1FA",
+        "border": "C8D7EC",
+        "accent": "25528C",
+        "accent_soft": "E3ECF7",
+        "accent_alt": "1D4ED8",
+        "cover_bg": "FFFFFF",
+        "cover_title": "1E3A63",
+        "cover_sub": "3B557A",
+        "title": "1E3A63",
+        "body": "1E293B",
+        "muted": "475569",
+        "table_hdr": "25528C",
+        "table_hdr_text": "FFFFFF",
+        "zebra": "F1F5FB",
+        "header_text": "FFFFFF"
+      },
+      "header_bg": "1A457A",
+      "header_box": [
+        0.62,
+        0.28,
+        12.09,
+        0.84
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bonsai-office.local/contracts/quality-report.schema.json",
+  "title": "质控报告（QualityReport）",
+  "description": "一次办公任务的完整质量结论。对应 spec.md FR-017 与宪法 6.5（fail-closed）。",
+  "type": "object",
+  "required": ["version", "workdir", "artifacts", "deliverable"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": ["1.0.0", "1.1.0", "1.2.0"],
+      "description": "1.0.0 = 12 项检查；1.1.0 = 新增第 13 项 total_section_summary（SPEC 007 AC-18，请求结构要素覆盖）；1.2.0 = 新增第 14 项 outline_scaffold（SPEC 009，正文提纲标记）。\n★这里必须是 enum 而不是 const：quality-report.json 是落进 workdir 的**持久产物**，用户/验收/历史臂都会保留它。用 const 会让新契约**拒收自己的历史输出**（实测：ki5/ki4 两份旧臂 1.0.0 报告 validate 全部 INVALID: '1.1.0' was expected）—— 那是消费者侧的破坏性变更，与「新增一个检查项」的语义不匹配。"
+    },
+    "workdir": {
+      "type": "string",
+      "description": "本次运行的工作目录绝对路径"
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "model": {
+      "type": "object",
+      "description": "本次运行使用的模型工件（可追溯性）",
+      "required": ["artifact_id", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": { "type": "string", "examples": ["ternary-bonsai-8b-q2_0_g128-v1"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ArtifactReport" }
+    },
+    "deliverable": {
+      "type": "boolean",
+      "description": "为 true 需同时满足：①至少一份产物；②每份产物的【逐产物检查项】全部 pass；③若产物 ≥2 份，则【报告层检查项】（如 cross_artifact_consistency / FR-021）也全部 pass。⚠️ 2026-10-12 更正：原描述「仅当所有产物的所有检查项均为 pass 时为 true。存在 not_checked 必须为 false。」与裁定 C-3.1 冲突，且会使本字段对所有产物类型恒为 false —— 报告层项在单产物入口上必然 not_checked，而 not_checked 在 fail-closed 下等同于不可交付（R-87：一个恒为某值的检查项 = 一个恒不满足的合取项）。边界：报告层项仍必须出现在报告里；多产物入口仍必须要求它 pass；逐产物项的 fail 与 not_checked 一律仍然否决交付。"
+    },
+    "rejections": {
+      "type": "array",
+      "description": "所有未通过项的汇总，便于人工快速定位",
+      "items": {
+        "type": "object",
+        "required": ["artifact_path", "check", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "artifact_path": { "type": "string" },
+          "check": { "type": "string" },
+          "reason": { "type": "string" },
+          "location": { "type": "string", "description": "如 '第3页' / '表格第2行'" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ArtifactReport": {
+      "type": "object",
+      "required": ["checklist_item_id", "kind", "path", "sha256", "checks", "deliverable"],
+      "additionalProperties": false,
+      "properties": {
+        "checklist_item_id": { "type": "string" },
+        "kind": { "enum": ["docx", "pptx", "xlsx", "chart", "pdf"] },
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "checks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CheckResult" }
+        },
+        "deliverable": {
+          "type": "boolean",
+          "description": "该产物自身是否可交付（其所有 checks 均为 pass）"
+        }
+      }
+    },
+    "CheckResult": {
+      "type": "object",
+      "required": ["name", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "placeholder_text",
+            "provenance",
+            "arithmetic",
+            "repeated_slide",
+            "content_amount",
+            "chart_data_points",
+            "count_semantics",
+            "render_readback",
+            "real_table",
+            "cross_artifact_consistency",
+            "instruction_echo",
+            "template_residue",
+            "total_section_summary",
+            "outline_scaffold"
+          ],
+          "description": "检查项名称。对应 spec.md FR-011 ~ FR-021。"
+        },
+        "status": {
+          "enum": ["pass", "fail", "not_checked"],
+          "description": "not_checked 表示缺少输入无法判定，必须视为未通过（宪法 6.5）。"
+        },
+        "detail": { "type": "string", "description": "判定依据；fail 时必须给出拒因" },
+        "hits": {
+          "type": "array",
+          "description": "命中的具体位置（用于人工核对）",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

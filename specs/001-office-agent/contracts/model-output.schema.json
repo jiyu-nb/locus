@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bonsai-office.local/contracts/model-output.schema.json",
+  "title": "模型输出契约（ModelOutput）",
+  "description": "模型层 → 产物层的唯一接口。模型必须输出符合本 schema 的 JSON；校验失败即重试或拒交，禁止用正则从自由文本抽取。",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "产物清单，每项对应一个清单条目",
+      "items": {
+        "$ref": "#/$defs/Item"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "模型对不确定处的说明。不得写入产物正文（FR-020 禁止指令回声）。"
+    }
+  },
+  "$defs": {
+    "Item": {
+      "type": "object",
+      "required": [
+        "checklist_item_id",
+        "kind",
+        "title",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "checklist_item_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "docx",
+            "pptx",
+            "xlsx",
+            "chart"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "description": "内容块序列。版式由确定性代码决定，模型只填内容。maxItems=28：R-182/R-184，pptx 的幻灯片数组必须有上界，否则清单只有 1 条时模型没有停止信号（实测重复 11 次、打到 token 上限被截断）。",
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "maxItems": 24
+        }
+      }
+    },
+    "Block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HeadingBlock"
+        },
+        {
+          "$ref": "#/$defs/ParagraphBlock"
+        },
+        {
+          "$ref": "#/$defs/BulletsBlock"
+        },
+        {
+          "$ref": "#/$defs/TableBlock"
+        },
+        {
+          "$ref": "#/$defs/ChartBlock"
+        },
+        {
+          "$ref": "#/$defs/SlideBlock"
+        }
+      ]
+    },
+    "HeadingBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "text",
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "heading"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "x-slot-text": true
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    },
+    "ParagraphBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "paragraph"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "x-slot-text": true
+        },
+        "source_refs": {
+          "type": "array",
+          "description": "该段落依据的材料出处（文件名或段落定位），供溯源门禁核对",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "BulletsBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bullets"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "x-slot-text": true
+          }
+        }
+      }
+    },
+    "TotalRowSpec": {
+      "type": "object",
+      "description": "「合计行 ← 哪几列相加 / 用什么口径」的显式声明（T021 / plan R-36；口径字段见 C-3.4 / R-84）。\n\n**为什么需要它**：`constraints.requires_total_row` 只是个布尔（「要不要有合计行」），\n**说不出「哪一列是合计、它由哪几列相加得出」**。而真实材料里「合计」大量是散文、\n且**各列并非都可加**（面积/产量可加，加权平均亩产**不可加**）—— 实测反例：\n「合计种植面积4440亩，总产量2622.6吨，加权平均亩产约为0.5907吨」，\n4440 / 2622.6 / 0.5907 **不是相加关系**。故必须显式声明，不能靠「最后一列=前几列之和」硬猜。\n\n**⚠️ 口径必须【显式声明】，不得由宿主/门禁靠表头关键词猜**（C-3.4）：\n靠「率/比/亩产/单价」这类关键词判「可否求和」**就是加一堆特例名单**，不是判据。\n故有 `aggregation` 字段。\n\n**为什么全部用 GBNF 可执行的构造**：`type`/`required`/`properties`/`enum`/\n`additionalProperties`/`minItems`/`minimum` 都在 `runtime.audit_gbnf_coverage()` 的 `enforced`\n清单内；**刻意不用** `if`/`then`/`allOf`（它们落在 `unenforced` 里，约束解码期不生效），\n也**刻意不用 `maxItems`**（编译器 fail-closed 拒绝该关键字，R-74 —— 这正是「复用 `addends`\n位置语义」方案被否决的原因：它要「恰好 2 项」而无法强制）。\n\n⚠️ **信息来源**：本字段由**宿主**（编排层）从**独立来源**（材料/请求）推导后写入，\n**不是让模型填的** —— 实测模型在 8 种配置 × 3 次共 24 次里**从未**填出该字段（见\n`model/prompt.py` 的实测记录块）；且把它设为**必填**会让模型**整块丢掉表格**。",
+      "required": [
+        "total_column_index",
+        "addends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_column_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "合计列在 `header` 里的下标（0 起）。"
+        },
+        "addends": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "相加得到合计列的**列下标**列表（不含合计列自身）。\n语义是**同行横向**相加：对任意一行，`row[total_column_index]` 应等于\n`sum(row[a] for a in addends)`。这正是 F2 形态的判据 ——\n`华南|386.4|158.3|合计=274.9` 中 274.9 ≠ 386.4+158.3=544.7（274.9 是华北直营的值）。\n⭐ 横向判定**不需要**独立来源：它在**同一行内部**把合计列与别的列对比，\n不与合计自身循环。"
+        },
+        "total_row_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "**可选**：合计**行**在 `rows` 里的下标（0 起），用于纵向合计。\n⚠️ 纵向判定（合计行 vs 各数据行之和）**必须**引入独立来源才能区分\n「该列本就不可加」（如加权平均亩产 1.40 ≠ 0.62+0.75+0.18）与\n「合计填错了」—— 只看产物自身会把后者误读成前者而放过。故本字段缺省时不做纵向判定。"
+        },
+        "unit": {
+          "type": "string",
+          "description": "合计列的单位（如「亩」「吨」「万元」）。留空表示与表头一致。"
+        },
+        "aggregation": {
+          "type": "string",
+          "enum": [
+            "sum",
+            "arithmetic",
+            "weighted",
+            "na"
+          ],
+          "description": "该合计列的口径（C-3.4 / R-84）。取值：\n  * `sum` —— 求和（面积、产量…）\n  * `arithmetic` —— 算术平均。**⚠️ 当前无实测用例，为评分类列预留**（勿当成已验证的能力）\n  * `weighted` —— **比值的合计**：`Σ(分子列) / Σ(分母列)`，见下\n  * `na` —— 该列**不应有合计**（有此声明时，门禁不得因该列缺合计而判 fail）\n\n## ⚠️⚠️ `weighted` 的精确算法：是「Σ分子/Σ分母」，**不是**「对已舍入的比率做加权平均」\n\n**这两者在数学上「等价」，但在【经过舍入的数据】上【不相等】——而办公文档里的数值几乎总是舍入过的。**\n实测（R-93，材料：面积 412/398/350、亩产 1.55/1.44/1.32、产量 640/575/462）：\n```\n  ① 算术平均 (1.55+1.44+1.32)/3        = 1.4367   ← 模型写的 1.43（错口径）\n  ② 比值的合计 Σ产量/Σ面积 = 1677/1160  = 1.4457   ← ★C-3.4 认定的正确值\n  ③ Σ(亩产×面积)/Σ面积（「加权平均」）   = 1.4429   ← ★★第三个数，两个都不是\n```\n**根因可精确指认**：亩产列被四舍五入到 2 位（`640/412 = 1.553398` 写成 `1.55`）\n⇒ `Σ(亩产×面积) = 1673.7 ≠ Σ产量 = 1677` ⇒ ③ ≠ ②。\n**⇒ 本字段的语义是 ②**（两个下标各自**横向求和**后相除），**因此精确、不受比率列舍入影响**。\n**⚠️ 后来者注意**：若把它实现成 ③（对已舍入比率加权平均），门禁会**以正确的姿态给出错误的期望值**。\n\n## 缺省行为（★取代旧文档的「缺省 = sum」）\n\n**本字段缺省（未声明）时的行为【按维度拆分】，不是一刀切：**\n  * **横向维度（`addends`）：仍然判定。** 理由：`addends` 是**模型自己声明的语义**\n    （「合计 = 这几列相加」），模型声明了却不相加 ⇒ 错。**该判定与口径无关，故不因缺省而失效**\n    —— 这是有意【不削弱】既有防线。\n  * **纵向/比率维度（`weighted` 等）：不判定，落 `not_checked` + 理由「口径未声明」。**\n    **不得默认成 `sum`** —— 对比率列按 sum 判会算出错的期望值（误杀，R-55）。\n  * **当 `aggregation` 显式 = `weighted` 时，横向判据【不再适用】**（比率列本就不该相加）\n    ⇒ 横向检查必须**跳过并说明**，不得用 sum 的期望值去判比率列。\n\n⚠️ **旧文档曾写「缺省 = sum」**（因为 `addends` 的语义就是求和）。**该表述已被上面这条取代** ——\n「缺省」不再等于「sum」，而是「按维度拆分」。**故此处显式留痕，避免新老文档矛盾。**\n\n⚠️ **信息来源**：与 `total_row_spec` 整体一致，由**宿主**从独立来源推导后写入，**不是让模型填的**。"
+        },
+        "numerator_column_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "**仅 `aggregation == \"weighted\"` 时有意义**：分子列的列下标（0 起）。\n语义是**横向求和**：`Σ(row[numerator_column_index] for row in 数据行)`。\n实测：R-84 里它是「产量」列 ⇒ `Σ产量 = 1677`。\n⚠️ **缺省时门禁必须落 `not_checked` + 理由「口径声明不完整」，不得猜。**"
+        },
+        "denominator_column_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "**仅 `aggregation == \"weighted\"` 时有意义**：分母列的列下标（0 起）。\n语义同上（横向求和）：`Σ(row[denominator_column_index] for row in 数据行)`。\n实测：R-84 里它是「面积」列 ⇒ `Σ面积 = 1160`，于是合计 = `1677/1160 = 1.4457`。\n⚠️ **缺省时门禁必须落 `not_checked` + 理由「口径声明不完整」，不得猜。**"
+        }
+      }
+    },
+    "TableBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "header",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "table"
+        },
+        "header": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "x-slot-text": true
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-slot-text": true
+            }
+          }
+        },
+        "caption": {
+          "type": "string",
+          "x-slot-text": true
+        },
+        "total_row_spec": {
+          "$ref": "#/$defs/TotalRowSpec",
+          "description": "**可选**（不填不违约，老产物仍然合法）。声明「合计列 ← 哪几列相加」。\n这填补了 `constraints.requires_total_row` 留下的空洞：那个布尔只说「要不要有合计行」，\n说不出「哪几列相加」，导致 F2 产物把合计行填成别行的值（`华南|386.4|158.3|合计=274.9`，\n应 544.7）却**全门禁通过**。"
+        }
+      }
+    },
+    "ChartBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "chart_type",
+        "series"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "chart"
+        },
+        "chart_type": {
+          "enum": [
+            "bar",
+            "line",
+            "pie"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-slot-text": true
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "description": "至少 3 个数据点才能成图（spec C-1）",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "x-slot-text": true
+              },
+              "values": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "SlideBlock": {
+      "type": "object",
+      "required": [
+        "type",
+        "slide_kind",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "slide"
+        },
+        "slide_kind": {
+          "enum": [
+            "cover",
+            "section",
+            "content",
+            "table",
+            "chart",
+            "closing"
+          ],
+          "description": "版式选择由模型建议但由确定性代码最终裁定；cover/closing 不受最小字数约束"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "x-slot-text": true
+          }
+        },
+        "paragraph": {
+          "type": "string",
+          "x-slot-text": true
+        },
+        "table": {
+          "$ref": "#/$defs/TableBlock"
+        },
+        "chart": {
+          "$ref": "#/$defs/ChartBlock"
+        },
+        "speaker_notes": {
+          "type": "string",
+          "x-slot-text": true
+        }
+      },
+      "description": "一页幻灯片。**约束（2026-10-11 新增，源自实测发现的静默丢弃缺陷）**：① `table` 与 `chart` **不得同时出现** —— 版式只支持其一，另一者会被静默丢弃；② `cover`/`section`/`closing` 页型**不得**带 `table`/`chart` —— 这些页型没有正文区，其图形对象会被静默丢弃。两条均由 `model/schema.py::SlideBlock` 的 `_reject_unrenderable_combinations` 在解析时强制拒绝（fail-closed）。 ③ **（2026-10-12 新增，task-35 / R-70）** 声明 `slide_kind` 为 `table`/`chart` 的页**必须**给出对应的 `table`/`chart` 块 —— 由 `oneOf` 的三个**枚举互斥**变体强制，在**解码期**（GBNF）生效，使模型**没有机会**产出这种形状。⚠️ 三个变体的 `slide_kind` 枚举**必须互斥**，理由见各变体的 description（R-78）。",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TableSlide"
+        },
+        {
+          "$ref": "#/$defs/ChartSlide"
+        },
+        {
+          "$ref": "#/$defs/PlainSlide"
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "slide_kind": {
+                "enum": [
+                  "cover",
+                  "section",
+                  "closing"
+                ]
+              }
+            },
+            "required": [
+              "slide_kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "table"
+                  ]
+                },
+                {
+                  "required": [
+                    "chart"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "table",
+              "chart"
+            ]
+          }
+        }
+      ]
+    },
+    "TableSlide": {
+      "type": "object",
+      "required": [
+        "type",
+        "slide_kind",
+        "title",
+        "table"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "slide"
+        },
+        "slide_kind": {
+          "enum": [
+            "table"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "x-slot-text": true
+          }
+        },
+        "paragraph": {
+          "type": "string",
+          "x-slot-text": true
+        },
+        "table": {
+          "$ref": "#/$defs/TableBlock"
+        },
+        "chart": {
+          "$ref": "#/$defs/ChartBlock"
+        },
+        "speaker_notes": {
+          "type": "string",
+          "x-slot-text": true
+        }
+      },
+      "description": "声明 `slide_kind: \"table\"` 的页**必须**给出 `table` 块（task-35 / R-70）。缺陷版本：`SlideBlock.table` 是**可选**的，于是「声明 table 页」与「真的给出表格」在契约层**完全解耦** —— 模型声明了表格页却不给 `table`，产物层只好渲染一个空表格页。实测基线：3/3 次运行 `<a:tbl>` = 0。⚠️ 本变体的 `slide_kind` 枚举**必须与其他变体互斥** —— 这不是风格要求，是**必要条件**：`oneOf` 在本项目有**两套不同语义**：① JSON Schema（`jsonschema` 校验）= **恰好匹配一个**；② GBNF（`model/runtime.py` 把 `oneOf` 编成 `\" | \".join(alts)`）= **并集**。⇒ 若某变体的枚举是另一个的**超集**（例如 `PlainSlide` 也允许 `table`），会**同时**造成两个**方向相反**的缺陷：校验期**误拒**合法的 table 页（两个变体都匹配 ⇒ 违反「恰好一个」），解码期**不强制**（并集里那条宽松分支照样接受「声明 table 页却不给 table」）。⇒ 实测：超集形状编译出的语法与【完全不改】产出的产物**逐字段相同**（0/3 拿到表格）。"
+    },
+    "ChartSlide": {
+      "type": "object",
+      "required": [
+        "type",
+        "slide_kind",
+        "title",
+        "chart"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "slide"
+        },
+        "slide_kind": {
+          "enum": [
+            "chart"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "x-slot-text": true
+          }
+        },
+        "paragraph": {
+          "type": "string",
+          "x-slot-text": true
+        },
+        "table": {
+          "$ref": "#/$defs/TableBlock"
+        },
+        "chart": {
+          "$ref": "#/$defs/ChartBlock"
+        },
+        "speaker_notes": {
+          "type": "string",
+          "x-slot-text": true
+        }
+      },
+      "description": "声明 `slide_kind: \"chart\"` 的页**必须**给出 `chart` 块（与 `TableSlide` 同理）。⚠️ 本变体的 `slide_kind` 枚举**必须与其他变体互斥** —— 这不是风格要求，是**必要条件**：`oneOf` 在本项目有**两套不同语义**：① JSON Schema（`jsonschema` 校验）= **恰好匹配一个**；② GBNF（`model/runtime.py` 把 `oneOf` 编成 `\" | \".join(alts)`）= **并集**。⇒ 若某变体的枚举是另一个的**超集**（例如 `PlainSlide` 也允许 `table`），会**同时**造成两个**方向相反**的缺陷：校验期**误拒**合法的 table 页（两个变体都匹配 ⇒ 违反「恰好一个」），解码期**不强制**（并集里那条宽松分支照样接受「声明 table 页却不给 table」）。⇒ 实测：超集形状编译出的语法与【完全不改】产出的产物**逐字段相同**（0/3 拿到表格）。"
+    },
+    "PlainSlide": {
+      "type": "object",
+      "required": [
+        "type",
+        "slide_kind",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "slide"
+        },
+        "slide_kind": {
+          "enum": [
+            "cover",
+            "section",
+            "content",
+            "closing"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "paragraph": {
+          "type": "string"
+        },
+        "table": {
+          "$ref": "#/$defs/TableBlock"
+        },
+        "chart": {
+          "$ref": "#/$defs/ChartBlock"
+        },
+        "speaker_notes": {
+          "type": "string"
+        }
+      },
+      "description": "不带表格/图表的页型。**枚举里【不得】出现 `table`/`chart`** —— 它们各自有专属变体；混进来会让本变体成为超集（见下）。⚠️ 本变体的 `slide_kind` 枚举**必须与其他变体互斥** —— 这不是风格要求，是**必要条件**：`oneOf` 在本项目有**两套不同语义**：① JSON Schema（`jsonschema` 校验）= **恰好匹配一个**；② GBNF（`model/runtime.py` 把 `oneOf` 编成 `\" | \".join(alts)`）= **并集**。⇒ 若某变体的枚举是另一个的**超集**（例如 `PlainSlide` 也允许 `table`），会**同时**造成两个**方向相反**的缺陷：校验期**误拒**合法的 table 页（两个变体都匹配 ⇒ 违反「恰好一个」），解码期**不强制**（并集里那条宽松分支照样接受「声明 table 页却不给 table」）。⇒ 实测：超集形状编译出的语法与【完全不改】产出的产物**逐字段相同**（0/3 拿到表格）。"
+    }
+  }
+}
